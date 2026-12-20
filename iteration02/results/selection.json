@@ -1,0 +1,35 @@
+{
+  "budget": 0.02,
+  "weight": 0.1,
+  "margin": 9.0,
+  "methods": [
+    [
+      "fixed",
+      1.15
+    ],
+    [
+      "fixed",
+      0.0
+    ],
+    [
+      "fixed",
+      0.1
+    ],
+    [
+      "flex",
+      0.1
+    ],
+    [
+      "load",
+      0.0
+    ],
+    [
+      "hysteresis",
+      1.8
+    ],
+    [
+      "hysteresis",
+      9.0
+    ]
+  ]
+}
