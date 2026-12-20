@@ -1,0 +1,3 @@
+# Separate exploratory follow-up
+
+The first comparison exposed a cost-grid confound. Its original results and primary interval remain unchanged. Before using fresh seeds 701–720, restrict this follow-up to reactive, two-state expected gap and both neural gap designs. Use the original development journeys only to interpolate the two weights bracketing 1.90% switching. Evaluate nine weights spaced 0.0025 apart around that interpolation. Choose the rate closest to 1.90% on either side, with a 2% development ceiling. Use the earlier fitted models unchanged. Check the realized rates and paired loss differences on light and heavy interference only. This is an exploratory operating-point comparison, not a new primary endpoint or an enforced switching cap.
