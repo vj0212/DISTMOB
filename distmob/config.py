@@ -95,3 +95,10 @@ class SimConfig:
     q_state_bins: int = 4
 
     trace_path: Optional[str] = None
+
+    # Preserve the published benchmark unless the caller selects the new scheduler.
+    service_model: str = "legacy"
+
+    def __post_init__(self):
+        if self.service_model not in ("legacy", "equal_airtime"):
+            raise ValueError("service_model must be 'legacy' or 'equal_airtime'")

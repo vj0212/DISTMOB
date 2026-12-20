@@ -1,5 +1,11 @@
 # DISTMOB
 
+> **Iteration 01 — Equal airtime.** The original results below use the legacy service model, still the default. Its allocation can hide weak links. In a separate ten-seed experiment, changing the service model reversed the outage ranking of two controllers. The explanation and limitations are in the [research handbook](docs/DISTMOB-Handbook.pdf).
+>
+> [Research log and reproduction steps](PROGRESS.md) · [Plain-text handbook](docs/handbook.md) · [Per-seed results](results/iteration01/comparison.csv)
+>
+> To try the experimental model, use `SimConfig(service_model="equal_airtime")` or run `python -m scripts.compare_service` from the repository root.
+
 ## Disturbance-Aware Mobility Control for Mobile Networks
 
 **DISTMOB** is a research-engineering simulation project studying a practical network-control problem:

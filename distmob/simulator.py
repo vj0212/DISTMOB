@@ -199,8 +199,19 @@ class DistMobSim:
         self.user_vel = self.user_vel / np.maximum(speed_now, 1e-9) * np.minimum(speed_now, cfg.max_speed)
         self.user_pos = _reflect_positions(self.user_pos, self.user_vel * cfg.dt, cfg.grid_size)
 
+    def _airtime_rate(self, snr_db, load, scale, ceiling):
+        """Available Mbps per station. A zero-load candidate gets one full slot."""
+        # Log-domain evaluation of log2(1 + 10**(SNR_dB/10)).
+        efficiency = np.logaddexp(0.0, np.asarray(snr_db) * np.log(10) / 10) / np.log(2)
+        full_slot = np.minimum(scale * efficiency, min(ceiling, self.cfg.capacity_per_ap))
+        return full_slot / np.maximum(1, np.asarray(load))
+
     def _rate_from_snr(self, snr_db: np.ndarray, load: int | np.ndarray) -> np.ndarray:
         cfg = self.cfg
+        if cfg.service_model == "equal_airtime":
+            return self._airtime_rate(
+                snr_db, load, cfg.rate_scale, cfg.max_potential_rate
+            )
         load_arr = np.asarray(load, dtype=float)
         eff_snr = snr_db - cfg.load_penalty_db * np.maximum(0.0, load_arr - 1.0)
         lin = 10.0 ** (eff_snr / 10.0)
@@ -240,6 +251,12 @@ class DistMobSim:
         scores = np.zeros((self.cfg.n_users, self.cfg.n_aps), dtype=float)
         for j in range(self.cfg.n_aps):
             scores[:, j] = self._rate_from_snr(snr[:, j], int(counts[j]))
+
+        if self.cfg.service_model == "equal_airtime":
+            # Scores already include the airtime share. Renormalizing here would
+            # give a lone station full AP capacity even on a very weak link.
+            throughput = scores[np.arange(self.cfg.n_users), assoc]
+            return throughput, throughput < demand, scores, counts
 
         throughput = np.zeros(self.cfg.n_users, dtype=float)
         for j in range(self.cfg.n_aps):
@@ -378,6 +395,10 @@ class DistMobSim:
 
     def _planner_rate_from_snr(self, snr_db: np.ndarray, load: int | np.ndarray) -> np.ndarray:
         cfg = self.cfg
+        if cfg.service_model == "equal_airtime":
+            return self._airtime_rate(
+                snr_db, load, cfg.global_model_rate_scale, cfg.global_model_max_potential_rate
+            )
         load_arr = np.asarray(load, dtype=float)
         eff_snr = snr_db - cfg.load_penalty_db * np.maximum(0.0, load_arr - 1.0)
         lin = 10.0 ** (eff_snr / 10.0)
@@ -551,7 +572,11 @@ class DistMobSim:
         if policy == "load_aware":
             counts = np.zeros(n_aps, dtype=int)
             for i in range(n_users):
-                scores = np.array([self._rate_from_snr(np.array([snr[i, j]]), counts[j])[0] for j in range(n_aps)])
+                if self.cfg.service_model == "equal_airtime":
+                    # Include the arriving device when estimating its share.
+                    scores = self._rate_from_snr(snr[i], counts + 1)
+                else:
+                    scores = np.array([self._rate_from_snr(np.array([snr[i, j]]), counts[j])[0] for j in range(n_aps)])
                 j = int(np.argmax(scores))
                 assoc[i] = j
                 counts[j] += 1
