@@ -1,0 +1,12 @@
+{
+  "common": 0.6,
+  "feasible": true,
+  "matched": {
+    "blind": 0.45,
+    "stale": 0.6,
+    "reactive": 0.6,
+    "markov": 0.6,
+    "neural": 0.6
+  },
+  "budget": 0.02
+}
