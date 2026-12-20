@@ -1,0 +1,9 @@
+{
+  "reactive": 0.55,
+  "two_rate": 0.55,
+  "two_gap": 0.5,
+  "direct_rate": 0.5,
+  "residual_rate": 0.5,
+  "direct_gap": 0.4,
+  "residual_gap": 0.45
+}
