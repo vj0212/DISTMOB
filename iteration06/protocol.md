@@ -1,0 +1,7 @@
+# Study 06 • Lock before field evaluation
+
+Research question: can the homogeneous scalar Helmholtz equation reconstruct a local narrowband complex field from sparse coherent surveys well enough to reduce overflow during mobility?
+
+Use a 2 by 2 wavelength square, 6 AP fields from exterior sources and 24 receivers. Generate paired seeds 801–820. Compare 24 noisy complex survey locations with 64. Use a separate 24-location stress test with elevated 3D sources observed in one plane. Complex noise standard deviation 0.05 per component. For sparse 2D add 0.20 noise and one-step stale location, and test a 15% wrong wavenumber as a diagnostic. Compare nearest survey, matched sine network without PDE, Helmholtz PINN and plane-wave ridge. Include exact field at reported position as a reference. No simulated truth used in map fitting. Primary contrast is PINN minus unregularized network overflow in percentage points at 24 probes in 2D. Pair at the environment seed, report 95% t interval. Others exploratory.
+
+Hold optimizer, traffic and switch weight 0.55 fixed, four slots per AP, 20 ms interruption and empty FIFO. Use the current position for one-step-ahead choice, real next location for service. Count switches even on initialization. Quantify hidden-grid complex NMSE and packet outcomes separately. No parameter selection on results. Time on host separately. Use ns-3 only for an independent FIFO and delay check.

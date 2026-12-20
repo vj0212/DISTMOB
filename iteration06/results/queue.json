@@ -1,0 +1,35 @@
+[
+  {
+    "bps": 1345700,
+    "ns_delivered": 1121,
+    "ns_dropped": 1316,
+    "ns_pending": 63,
+    "ns_delay": 537.543,
+    "delivered": 1121,
+    "dropped": 1316,
+    "pending": 63,
+    "delay": 542.5334522747547
+  },
+  {
+    "bps": 2431700,
+    "ns_delivered": 2026,
+    "ns_dropped": 412,
+    "ns_pending": 62,
+    "ns_delay": 286.337,
+    "delivered": 2026,
+    "dropped": 412,
+    "pending": 62,
+    "delay": 291.3079960513327
+  },
+  {
+    "bps": 3671300,
+    "ns_delivered": 2500,
+    "ns_dropped": 0,
+    "ns_pending": 0,
+    "ns_delay": 5.88347,
+    "delivered": 2500,
+    "dropped": 0,
+    "pending": 0,
+    "delay": 10.0
+  }
+]
