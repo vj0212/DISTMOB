@@ -1,0 +1,22 @@
+{
+  "sine": {
+    "weight": 0.89,
+    "development_switch": 0.018904320987654318,
+    "feasible": true
+  },
+  "pinn": {
+    "weight": 0.785,
+    "development_switch": 0.01902970679012346,
+    "feasible": true
+  },
+  "plane": {
+    "weight": 0.8,
+    "development_switch": 0.01875,
+    "feasible": true
+  },
+  "exact": {
+    "weight": 0.745,
+    "development_switch": 0.01892361111111111,
+    "feasible": true
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DISTMOB · Radio field lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#132d39;font:15px/1.52 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:0 28px 60px}header,.row,.tools,nav,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #c9d5d4}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:2px}.brand svg{width:35px}small,.tag{font:600 11px ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}.tag{color:#087061}nav a{font-weight:600;color:#235769;text-decoration:none;font-size:13px;padding:3px 7px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,49px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}h2{font-size:27px;letter-spacing:-1px;line-height:1.2}h3{font-size:18px;letter-spacing:-.45px}.intro{padding:30px 0 22px}.intro p,#study p,details p{color:#45616a;max-width:820px}button,select{font:600 13px system-ui;color:#153443;background:#fff;border:1px solid #c5d1d1;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:#088378}button[aria-pressed=true],.action{background:#08685f;color:white;border-color:#08685f}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #eda447;outline-offset:2px}.tools{margin-bottom:15px;gap:7px}.tools small{margin-right:5px}.stage{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}.map,.card,details{border:1px solid #d9e2df;border-radius:17px;background:white}.map{background:radial-gradient(ellipse at 50% 45%,#173a50,#081b2b 77%);color:white;padding:18px 21px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}.map button,.map select{color:#d1e1e8;background:#163449;border-color:#335568;font-size:12px;padding:7px 10px}.map button[aria-pressed=true]{background:#d0f5eb;color:#0b413d}.map small{color:#8bd9d1}.map canvas{display:block;width:100%;height:clamp(320px,32vw,416px);touch-action:none;cursor:grab}.key{color:#bbd2dc;font-size:12px;justify-content:space-between}.gradient{height:8px;display:inline-block;border-radius:9px;width:95px;background:linear-gradient(90deg,#402767,#3453ad,#098fbb,#27c6ae,#d0ee82);margin:0 6px}.key b{color:#ffc082}#probes{accent-color:#6ce1cc}.card{padding:22px;min-width:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:19px 0 14px}.stats span{font-size:12px;color:#48636e}.stats strong{display:block;letter-spacing:-1px;font-size:26px;line-height:1.2}.stats i{font:500 11px system-ui;color:#567;letter-spacing:0}#state{color:#056458;font-weight:750;font-size:15px}.bar{background:#e7eeec;border-radius:12px;height:8px;margin:8px 0 14px;overflow:hidden}#fill{height:100%;background:#11847d}#story{padding:14px;background:#edf5f2;border-radius:10px;font-size:14px;min-height:96px;margin:10px 0 15px}#note{font-size:13px;color:#48636e;margin-top:15px}.timeline{margin-top:15px;padding:14px 20px}.timeline canvas{width:100%;height:57px;display:block;cursor:crosshair}#time{font:700 15px ui-monospace,monospace}input[type=range]{width:100%;margin:0;accent-color:#076e63;cursor:pointer}.muted{font-size:12px;color:#48636e}.buttons{display:flex;gap:6px;flex-wrap:wrap}.buttons button{font-size:12px;padding:8px}#study{margin:34px 0 18px}#study p{margin:12px 0}.table{overflow:auto}table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:12px;text-align:right;border-bottom:1px solid #dae4e2}th{color:#57717b;font-size:12px}td:first-child,th:first-child{text-align:left}tr.selected{background:#e1f4ee}details{padding:18px 22px;margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:12px}.legend{display:inline-flex;gap:6px;align-items:center}footer{margin-top:22px;color:#48636e}a{color:#087164}.error{color:#ad3819}#lab[hidden]{display:none}
+@media(max-width:830px){main{padding:0 14px 34px}.stage{grid-template-columns:1fr}.map{padding:14px}.intro{padding:22px 0}.card{padding:16px}.map canvas{height:335px}.stats{gap:10px}.intro p{font-size:14px}nav{gap:2px}.map .row{gap:8px}.stats strong{font-size:23px}#story{min-height:0}.tools small{width:100%}.tools button{font-size:12px;padding:8px}header{padding:14px 0}th,td{padding:9px}.key{gap:5px}.gradient{width:61px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 35" fill="none" stroke="#08766a" stroke-width="3" stroke-linecap="round"><path d="M2 18h4l4-10 5 19L21 3l5 27 4-12h4"/></svg>DISTMOB</div><nav><a href="#lab">Replay</a><a href="#study">Evidence</a><a href="#method">How it works</a></nav></header>
+<div class="intro"><span class="tag">Wireless mobility &nbsp; / &nbsp; Interactive simulation</span>
+<h1>Where does the signal fade?</h1>
+<p>A receiver crosses a small patch of floor. Can 24 radio measurements help it pick a better connection? Play the journey, then change the map to see what happens to the same traffic.</p></div>
+<div id="loading">Preparing the offline replay…</div>
+<section id="lab" hidden>
+<div class="tools" id="models"><small>Map used for decisions</small></div>
+<div class="stage">
+<div class="map">
+<div class="row"><small id="aplabel"></small><div class="buttons">
+<select id="layer" aria-label="Surface"><option value="rate">Signal capacity</option><option value="error">Map error</option><option value="spread">Training spread</option></select>
+<button id="spatial" aria-pressed="true">3D</button><button id="flat" aria-pressed="false">Top view</button></div></div>
+<canvas id="map" aria-label="Rotatable radio capacity surface with receiver route and survey points"></canvas>
+<div class="key"><span class="legend">0 <span class="gradient"></span><span id="upper">24 Mbps</span></span><span><b>●</b> Receiver &nbsp; ┄ Route</span><label><input type="checkbox" id="probes" checked> 24 probes</label></div>
+<div id="mapnote" style="font-size:12px;color:#b5d0d9;margin-top:10px"></div>
+</div>
+<div class="card">
+<div class="row"><span class="tag">Live in replay</span><select id="device" aria-label="Receiver"></select></div>
+<div style="margin-top:18px" class="row"><h2 id="serving"></h2><span id="state"></span></div>
+<div class="stats"><div><span>Data requested</span><strong id="need"></strong></div><div><span>Capacity available</span><strong id="cap"></strong></div><div><span>Waiting packets</span><strong id="queue"></strong></div><div><span>Dropped this step</span><strong id="drop"></strong></div></div>
+<div class="bar"><div id="fill"></div></div>
+<div id="story" aria-live="off"></div>
+<div class="buttons"><button id="fade">Next shortfall</button><button id="loss">Next loss</button><button id="change">Next switch</button></div>
+<p id="note"></p>
+</div></div>
+<div class="card timeline">
+<div class="row"><div class="buttons"><button class="action" id="play">▶ Play</button><button id="reset">Restart</button><select aria-label="Playback speed" id="speed"><option value="0.25">¼ speed</option><option value="0.5">½ speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select></div><span id="time"></span><div class="muted"><b style="color:#08766a">━ Capacity</b> &nbsp; ┄ Demand &nbsp; <span style="color:#bb491f">▮ Drops</span></div></div>
+<canvas id="trace" aria-label="24-second chart of service capacity, demand and loss"></canvas><input id="slider" aria-label="Simulation step" type="range" min="0" max="239" value="0"></div>
+</section>
+<section id="study" class="card">
+<div class="row"><h2>One trip or the whole study?</h2><select id="scope" aria-label="Evidence scope"><option value="clean">20 environments · clean location</option><option value="noisy">20 environments · noisy location</option><option value="common">20 environments · same switch cost</option><option value="trip">This trip · all 24 receivers</option></select></div>
+<p id="finding"></p><div class="table"><table><thead><tr><th>Map</th><th>Packets lost</th><th>Switch rate</th><th>Mean delay</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="scopeNote"></p></section>
+<details id="method" open><summary>How to read the experiment</summary>
+<p><b>1. Survey the floor.</b> Each white dot records six simulated radio fields. Nearby waves can cancel one another, so even a short move can take the receiver into a dip. Height shows available speed on a single access point before sharing. It does not show the height of the floor.</p>
+<p><b>2. Learn the map.</b> The data-only network fits the readings. The PINN also checks whether its waves obey a physical equation between those readings. Plane waves use a classical mathematical fit. The reference knows the real simulated field at the reported position.</p>
+<p><b>3. Share the connection.</b> Four devices share each of six access points. A controller balances the risk of a shortage against the cost of moving. It acts one step after observing the receiver. Switching costs 20 ms of service. Packets wait in a 64-place line and new packets are dropped when that line fills up.</p>
+<p><b>Try this.</b> Select Receiver 01 and the PINN. Restart, then jump to the next loss. Try the data-only model at the same instant. A single moment may favour a different method from the 20-environment average.</p></details>
+<details><summary>Technical notes and limits</summary><p>The simulated region spans two wavelengths per side. We reconstruct six complex fields using a 96-unit sine network with a normalized Helmholtz residual, ∇²u + k²u = 0. The plane-wave baseline fits 64 directions. The gradient scale represents full-slot Mbps, absolute error against the generated field, or standard deviation across three fits. Spread shows sensitivity to initialization, not calibrated confidence.</p>
+<p>Replay 1101 uses the first initialization, clean coordinates and development-selected costs. Each displayed point is the end of a 100 ms decision interval. The surface follows the active access point. The route is projected onto its map, including portions travelled on other access points. The simulated reference scores all decisions. Packet delay is measured for completed packets only. Display values are rounded. The study dropdown changes only the table.</p>
+<p>These are generated fields under a local two-dimensional wave model. No physical survey, real building, or claim of deployment is implied. Receiver trajectories model small-scale fading. The full handbook covers the independent ns-3 queue check, three-dimensional wave experiment and failure cases.</p></details>
+<footer>Vikram Kumar &nbsp; / &nbsp; DISTMOB · Study 07 &nbsp; / &nbsp; Offline replay · No telemetry</footer></main>
+<script>
+const data=__EXPERIMENT__;
+const $=id=>document.getElementById(id), names={pinn:'Helmholtz PINN',sine:'Data-only network',plane:'Plane waves',exact:'Reference field'};
+let m='pinn', t=0, u=0, angle=-.61, flat=false,playing=false,last=0,drag=null, layer='rate';
+function unpack(s){const stream=new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(stream).arrayBuffer().then(b=>new Uint8Array(b))}
+function canvas(id){let el=$(id), d=Math.min(2,window.devicePixelRatio||1),w=el.clientWidth,h=el.clientHeight;
+el.width=w*d;el.height=h*d;let c=el.getContext('2d');c.scale(d,d);return [c,w,h]}
+const pct=x=>(100*x).toFixed(2)+'%', num=i=>String(i).padStart(2,'0'),model=()=>data.models[m],at=(i=t)=>i*24+u;
+function xy(i){let j=at(i)*2;return [data.position[j]/125-1,data.position[j+1]/125-1]}
+function moved(i){return model().ap[at(i)]!==model().ap[at(i+1)]}
+function color(x){const pal=[[64,39,103],[52,83,173],[9,143,187],[39,198,174],[208,238,130]],n=Math.min(3.999,Math.max(0,x)*4),j=Math.floor(n);return 'rgb('+pal[j].map((v,k)=>Math.round(v+(pal[j+1][k]-v)*(n-j))).join(',')+')'}
+function line(c,pts,col,width=1,fill=false){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineWidth=width;c.strokeStyle=col;if(fill){c.closePath();c.fillStyle=col;c.fill()}c.stroke()}
+function dot(c,p,r,fill,edge){c.beginPath();c.arc(...p,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.lineWidth=1.6;c.strokeStyle=edge;c.stroke()}
+function draw(){
+const [c,w,h]=canvas('map'),a=model().ap[at(t+1)],sn=Math.sin(angle),cs=Math.cos(angle);
+const scale=flat?Math.min(w,h)*.46:Math.min(w*.322,h*.424);
+const z=(i,j)=>{let k=(j*41+i)*6+a;return layer==='error'?Math.abs(model().grid[k]-data.models.exact.grid[k])/240:layer==='spread'?model().spread[k]/120:model().grid[k]/240};
+function point(x,y,v){return flat?[w/2+x*scale,h/2-y*scale]:[w/2+scale*(x*cs-y*sn),h/2+scale*(.4*(x*sn+y*cs)+.415-.82*v)]}
+function surface(x,y){let X=Math.min(40,Math.max(0,(x+1)*20)),Y=Math.min(40,Math.max(0,(y+1)*20)),i=Math.min(39,Math.floor(X)),j=Math.min(39,Math.floor(Y)),fx=X-i,fy=Y-j;return point(x,y,(1-fy)*((1-fx)*z(i,j)+fx*z(i+1,j))+fy*((1-fx)*z(i,j+1)+fx*z(i+1,j+1)))}
+if(!flat){for(let k=-1;k<1.1;k+=.2){line(c,[point(k,-1,0),point(k,1,0)],'#284657');line(c,[point(-1,k,0),point(1,k,0)],'#284657')}}
+let cells=[];
+for(let j=0;j<40;j++)for(let i=0;i<40;i++){
+ let corners=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],v=corners.reduce((s,p)=>s+z(...p),0)/4;
+ cells.push([i*sn+j*cs,corners.map(([b,d])=>point(b/20-1,d/20-1,z(b,d))),color(v)])}
+if(!flat)cells.sort((a,b)=>a[0]-b[0]);
+for(let [,p,col] of cells){line(c,p,col,1,true);if(!flat)line(c,p,'rgba(6,23,40,.17)',.5)}
+if($('probes').checked)for(let p of data.probes)dot(c,surface(...p),3.15,'#fff','#123145');
+let track=Array.from({length:241},(_,i)=>surface(...xy(i)));
+c.setLineDash([4,5]);line(c,track,'rgba(255,255,255,.66)',1.3);c.setLineDash([]);
+let past=track.slice(Math.max(0,t-24),t+2);line(c,past,'#14283c',5);line(c,past,'#ffb45e',2.7);
+let pos=track[t+1];dot(c,pos,10,'#ffab5177','#fff');dot(c,pos,5,'#ffae4a','#162634');
+$('aplabel').textContent='AP '+num(a+1)+'  /  '+(flat?'Top view':'Radio surface');
+$('mapnote').textContent=(flat?'Top view':'Drag to rotate')+' · '+({rate:'Height and colour show full-slot capacity.',error:'Absolute difference from the true field.',spread:'Variation across three training runs.'})[layer];
+$('upper').textContent=layer==='spread'?'12 Mbps':'24 Mbps';
+}
+function trace(){
+let [c,w,h]=canvas('trace'),a=model(),X=i=>i*w/239,Y=v=>h-6-v*(h-10)/6;
+for(let i=0;i<240;i++)if(a.drop[at(i)]){c.fillStyle='#cf5729';c.fillRect(X(i),h-4,Math.max(2,w/240),4)}
+for(let [arr,col,dash] of [[data.demand,'#647782',[4,3]],[a.capacity,'#08766a',[]]]){c.setLineDash(dash);line(c,Array.from({length:240},(_,i)=>[X(i),Y(arr[at(i)]/40)]),col,1.8)}c.setLineDash([]);
+line(c,[[X(t),0],[X(t),h]],'#173142',1.4);dot(c,[X(t),Y(a.capacity[at()]/40)],3,'#08766a','white')}
+function update(){
+let a=model(),j=at(),cap=a.capacity[j]/40,need=data.demand[j]/40,q=a.queue[j],lost=a.drop[j];
+$('serving').textContent='Access point '+num(a.ap[j+24]+1);
+$('state').textContent=lost?'Packet loss':moved(t)?'Switched':cap<need?'Shortfall':'Connected';
+$('state').style.color=lost?'#ae3c19':'#08675e';
+for(let [id,v] of [['need',need],['cap',cap]])$(id).innerHTML=v.toFixed(2)+' <i>Mbps</i>';
+$('queue').innerHTML=q+' <i>/ 64</i>';$('drop').textContent=lost;$('fill').style.width=q/64*100+'%';$('fill').style.background=q>48?'#d3602e':'#0a8176';
+$('story').textContent=(moved(t)?'A switch paused service for 20 ms. ':'')+(lost?'The queue filled during this step. '+lost+' incoming packets had no room, even if some space opened later.':cap<need?'The receiver wants more than the link can carry. The queue can absorb a short dip.':q?'The link can meet demand now. Older packets still need time to clear.':'The link is keeping up. No packets were waiting at the end of this step.');
+$('note').textContent='The map predicted '+(a.request[j]/40).toFixed(2)+' Mbps after sharing. Available capacity includes any switch pause.';
+$('slider').value=t;$('time').textContent=((t+1)/10).toFixed(1)+' / 24.0 s';draw();trace()}
+function evidence(){
+let scope=$('scope').value,trip=scope==='trip',vals=trip?data.models:data.study[scope].means;
+$('rows').innerHTML=Object.keys(names).map(k=>'<tr class="'+(m===k?'selected':'')+'"><td>'+names[k]+'</td><td>'+pct(vals[k].loss)+'</td><td>'+pct(trip?vals[k].switches:vals[k].switch)+'</td><td>'+(trip?'—':vals[k].delay.toFixed(1)+' ms')+'</td></tr>').join('');
+$('finding').textContent=trip?'This single journey can rank the methods differently. Use the 20-environment results for conclusions.':'The PINN lost '+pct(vals.pinn.loss)+' of packets versus '+pct(vals.sine.loss)+' for the data-only network and '+pct(vals.plane.loss)+' for classical plane waves.';
+$('scopeNote').textContent=trip?'Receiver details above show one device. This table includes every device. Delay is reported in the study tables.':(scope==='common'?'All methods use the same switch cost of 0.55.':scope==='noisy'?'Location error has a standard deviation of 0.05 wavelengths per axis.':'Switch costs were tuned on six separate environments. The 2% target is not a hard limit.')+' Each neural method averages three training starts per environment.'}
+function stop(){playing=false;$('play').textContent='▶ Play'}
+function frame(now){if(!playing)return;const stride=100/Number($('speed').value);
+if(now-last>=stride){let n=Math.floor((now-last)/stride);last+=n*stride;t=Math.min(239,t+n);update();if(t===239){stop();return}}requestAnimationFrame(frame)}
+function jump(test){stop();for(let n=1;n<=240;n++){let j=(t+n)%240;if(test(j)){t=j;update();return}}$('story').textContent='No matching event for this receiver. Try another receiver or map.'}
+async function init(){
+for(let k of ['position','demand'])data[k]=await unpack(data[k]);
+for(let a of Object.values(data.models))for(let k of ['grid','spread','ap','queue','drop','request','capacity'])a[k]=await unpack(a[k]);
+for(let [key,n] of Object.entries(names)){
+ let b=document.createElement('button');b.textContent=n;b.dataset.method=key;b.setAttribute('aria-pressed',key===m);$('models').append(b);
+ b.onclick=()=>{stop();m=key;for(let e of $('models').querySelectorAll('button'))e.setAttribute('aria-pressed',m===e.dataset.method);
+ let disabled=['plane','exact'].includes(m);$('layer').options[2].disabled=disabled;if(disabled&&layer==='spread')layer=$('layer').value='rate';update();evidence()}}
+for(let i=0;i<24;i++)$('device').add(new Option('Receiver '+num(i+1),i));
+$('device').onchange=e=>{u=+e.target.value;stop();update()};
+$('slider').oninput=e=>{stop();t=+e.target.value;update()};
+$('layer').onchange=e=>{layer=e.target.value;draw()};
+$('play').onclick=()=>{if(playing){stop();return}if(t===239)t=0;playing=true;last=performance.now();$('play').textContent='Ⅱ Pause';requestAnimationFrame(frame)};
+$('reset').onclick=()=>{stop();t=0;update()};
+$('loss').onclick=()=>jump(i=>model().drop[at(i)]>0);
+$('fade').onclick=()=>jump(i=>model().capacity[at(i)]<data.demand[at(i)]&&(i===0||model().capacity[at(i-1)]>=data.demand[at(i-1)]));
+$('change').onclick=()=>jump(moved);$('scope').onchange=evidence;
+$('trace').onclick=e=>{stop();t=Math.max(0,Math.min(239,Math.round(239*e.offsetX/e.target.clientWidth)));update()};
+for(let id of ['flat','spatial'])$(id).onclick=()=>{flat=id==='flat';$('flat').setAttribute('aria-pressed',flat);$('spatial').setAttribute('aria-pressed',!flat);draw()};
+$('probes').onchange=draw;
+$('map').onpointerdown=e=>{drag=e.clientX;$('map').setPointerCapture(e.pointerId)};
+$('map').onpointermove=e=>{if(drag!==null&&!flat){angle+=(e.clientX-drag)*.009;drag=e.clientX;draw()}};
+$('map').onlostpointercapture=()=>drag=null;
+$('loading').hidden=true;$('lab').hidden=false;update();evidence();window.addEventListener('resize',update);
+}
+init().catch(e=>{$('loading').textContent='Could not load this offline file. Open it in a recent Chrome, Edge, Firefox or Safari browser. '+e.message;console.error(e)})
+</script></html>

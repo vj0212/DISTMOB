@@ -1,0 +1,7 @@
+# Frozen comparison • Study 07
+
+Keep Study 06's 24 complex probes, 2D square, 24 receivers, 6 links, 100 ms decisions, fixed slots, 20 ms switch pauses and packet accounting. Use the prior signal and demand models. The exact reference knows the map at the reported location, never the next location.
+
+On development seeds 1001–1006 choose each map's cost separately. For each weight from 0 to 1.6 by 0.05, average switching over independent environments and over three paired neural initializations within each. Choose the rate closest to 1.9% from below 2%, with ties going to lower weight. If none qualifies, disclose infeasibility and use the lowest switch rate. Refine between the adjacent coarse crossings at 0.005 spacing. Lock without reading held-out seeds.
+
+Confirm on 1101–1120 using clean and noisy reports (independent Gaussian error of 0.05 wavelengths per axis, clipped to the surveyed region). Noisy and clean share the field, trajectories, service, controllers and costs. Cluster restarts and conditions by environment. Primary contrast is clean PINN minus sine packet loss in percentage points. Use a paired Student interval on 20 environment differences after averaging restarts. Compare plane-wave ridge and exact map as secondary references. Also report a fixed-cost 0.55 control on clean reports. All secondary comparisons are exploratory. This is a fresh synthetic comparison, not a measured validation.
