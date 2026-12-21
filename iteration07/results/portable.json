@@ -1,0 +1,8 @@
+{
+  "machine": "x86_64",
+  "grid_links": 10086,
+  "weights_bytes": 5760,
+  "max_error_mbps": 2.088545679868048e-05,
+  "median_us": 30.6615,
+  "p95_us": 65.06714999999994
+}
