@@ -11,7 +11,7 @@ from scipy.optimize import linear_sum_assignment
 HERE = Path(__file__).resolve().parent
 PREV = HERE.parent / "iteration07"
 sys.path.insert(0, str(PREV))
-from mobility07 import estimates, measure, plans  # noqa: E402
+from mobility07 import estimates, measure  # noqa: E402
 from network import initial  # noqa: E402
 from control import SLOTS  # noqa: E402
 
@@ -23,20 +23,28 @@ HEADER = ("seed", "map", "start", "policy", "switches", "offered", "delivered", 
           "pending", "loss", "switch_rate", "delay_ms", "p95_ms", "jitter_ms")
 
 
-def capped(missing, seed, weight, budget=BUDGET):
+def assign(missing, seed, weight, budget=None):
     """Keep full access points after each decision. Charge the initial rebalance."""
     if missing.shape != (STEPS, USERS, 6) or not np.isfinite(missing).all():
         raise ValueError("Expected 240 decision frames with 24 users and six access points")
-    if not isinstance(budget, int) or budget < 0:
+    if budget is not None and (not isinstance(budget, int) or budget < 0):
         raise ValueError("Use a nonnegative integer switch allowance")
     slots = SLOTS[0]
     path = np.empty((STEPS + 1, USERS), dtype=int)
     path[0] = initial(seed)
     spent = 0
-    for t, table in enumerate(1.8 * missing[:, :, slots]):
+    # Express both policies in integer millionths. Duplicate slots often tie.
+    # This prevents machine-level noise from deciding which device moves.
+    units = 1_000_000
+    tables = np.rint(1.8 * missing[:, :, slots] * units).astype(np.int64)
+    penalty = round(1.25 * weight * units)
+    for t, table in enumerate(tables):
         moved = path[t, :, None] != slots
-        _, selection = linear_sum_assignment(table + 1.25 * weight * moved)
+        _, selection = linear_sum_assignment(table + penalty * moved)
         candidate = slots[selection]
+        if budget is None:
+            path[t + 1] = candidate
+            continue
         count = int((path[t] != candidate).sum())
         if t == 0:
             if count > budget:
@@ -57,6 +65,10 @@ def capped(missing, seed, weight, budget=BUDGET):
     return path
 
 
+def capped(missing, seed, weight, budget=BUDGET):
+    return assign(missing, seed, weight, budget)
+
+
 def simulate(seed):
     lock = json.loads((PREV / "results" / "lock.json").read_text())
     true, traffic, prepared = estimates(seed, False)
@@ -65,7 +77,7 @@ def simulate(seed):
         if condition != "clean" or method not in METHODS:
             continue
         weight = lock[method]["weight"]
-        for label, policy in (("penalty", plans), ("capped", capped)):
+        for label, policy in (("penalty", assign), ("capped", capped)):
             path = policy(missing, seed, weight)
             if not np.all(np.sort(path[1:], axis=1) == SLOTS[0]):
                 raise ValueError("Unbalanced assignment")

@@ -34,12 +34,12 @@ Each network fits the same noisy measurements of signal amplitude and phase. The
 
 ## Can we enforce the switching limit on every journey?
 
-[Study 08](iteration08/README.md) compares the same controller with and without a hard switching budget on 20 fresh simulated environments. The PINN controller averaged just under 2% switching, yet it broke the limit on 29 of 60 replays. A rule that saves unused switches for later kept all 60 within budget.
+[Study 08](iteration08/README.md) compares the same controller with and without a hard switching budget on 20 fresh simulated environments. The PINN controller averaged just under 2% switching, yet it broke the limit on 28 of 60 replays. A rule that saves unused switches for later kept all 60 within budget.
 
 | PINN controller | Replays above the limit | Mean packet loss |
 | --- | ---: | ---: |
-| Switching penalty | 29 / 60 | 2.144% |
-| Penalty plus a hard limit | 0 / 60 | 2.394% |
+| Switching penalty | 28 / 60 | 2.124% |
+| Penalty plus a hard limit | 0 / 60 | 2.370% |
 
 The cost of enforcing the limit was about **2.5 extra packets lost per 1,000**. Each environment has three paired neural initialisations. The offline lab above shows Study 07. [Read the new protocol](iteration08/protocol.md) · [Inspect the replays](iteration08/journeys.csv)
 

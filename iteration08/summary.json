@@ -3,42 +3,42 @@
     "runs": 60,
     "over_budget": 0,
     "max_switches": 114,
-    "mean_loss_pct": 2.39362,
-    "mean_switch_pct": 1.73958
+    "mean_loss_pct": 2.36987,
+    "mean_switch_pct": 1.74363
   },
   "pinn_penalty": {
     "runs": 60,
-    "over_budget": 29,
+    "over_budget": 28,
     "max_switches": 170,
-    "mean_loss_pct": 2.14397,
-    "mean_switch_pct": 1.9945
+    "mean_loss_pct": 2.12439,
+    "mean_switch_pct": 1.96962
   },
   "plane_capped": {
     "runs": 20,
     "over_budget": 0,
     "max_switches": 115,
-    "mean_loss_pct": 2.46131,
-    "mean_switch_pct": 1.76997
+    "mean_loss_pct": 2.45038,
+    "mean_switch_pct": 1.76823
   },
   "plane_penalty": {
     "runs": 20,
     "over_budget": 9,
     "max_switches": 152,
-    "mean_loss_pct": 2.16002,
-    "mean_switch_pct": 2.02431
+    "mean_loss_pct": 2.1395,
+    "mean_switch_pct": 1.99913
   },
   "sine_capped": {
     "runs": 60,
     "over_budget": 0,
     "max_switches": 114,
-    "mean_loss_pct": 3.80087,
-    "mean_switch_pct": 1.79745
+    "mean_loss_pct": 3.7676,
+    "mean_switch_pct": 1.79369
   },
   "sine_penalty": {
     "runs": 60,
     "over_budget": 30,
     "max_switches": 148,
-    "mean_loss_pct": 3.78013,
-    "mean_switch_pct": 1.99971
+    "mean_loss_pct": 3.76536,
+    "mean_switch_pct": 1.98524
   }
 }

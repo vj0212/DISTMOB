@@ -6,13 +6,13 @@ A robot has to switch access points as it moves. A penalty can discourage switch
 
 ## Averages hide violations
 
-Across 60 PINN replays, the original controller averaged **1.9945% switches**. It still exceeded the 2% allowance on **29 journeys**. With the hard limit, all 60 stayed within budget. Mean packet loss increased from **2.144% to 2.394%**, about 2.5 extra dropped packets per thousand offered.
+Across 60 PINN replays, the original controller averaged **1.9696% switches**. It still exceeded the 2% allowance on **28 journeys**. With the hard limit, all 60 stayed within budget. Mean packet loss increased from **2.124% to 2.370%**, about 2.5 extra dropped packets per thousand offered.
 
 | Radio map | Replays per policy | Over limit, penalty | Over limit, capped | Mean loss, penalty | Mean loss, capped |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Data-only network | 60 | 30 | 0 | 3.780% | 3.801% |
-| Physics-informed network | 60 | 29 | 0 | 2.144% | 2.394% |
-| Plane waves | 20 | 9 | 0 | 2.160% | 2.461% |
+| Data-only network | 60 | 30 | 0 | 3.765% | 3.768% |
+| Physics-informed network | 60 | 28 | 0 | 2.124% | 2.370% |
+| Plane waves | 20 | 9 | 0 | 2.139% | 2.450% |
 
 Twenty fresh simulated environments use seeds 1201 through 1220. Each neural method has three initialisations per environment. The plane-wave method is deterministic. Within each pair the map, traffic, trajectories and [penalty settings](../iteration07/results/lock.json) stay fixed. The three initialisations share an environment, so 60 runs represent 20 environments.
 
