@@ -32,10 +32,21 @@ Each network fits the same noisy measurements of signal amplitude and phase. The
 
 **Two caveats matter.** The PINN exceeded the 2% switching target on new environments. Plane waves had slightly lower mean loss, with an interval for the difference that includes zero. Physics helped here. The experiment leaves open whether a neural model is worth deploying over the classical solver. All results use simulated fields and traffic. A real building could violate the equation used here.
 
+## Can we enforce the switching limit on every journey?
+
+[Study 08](iteration08/README.md) compares the same controller with and without a hard switching budget on 20 fresh simulated environments. The PINN controller averaged just under 2% switching, yet it broke the limit on 29 of 60 replays. A rule that saves unused switches for later kept all 60 within budget.
+
+| PINN controller | Replays above the limit | Mean packet loss |
+| --- | ---: | ---: |
+| Switching penalty | 29 / 60 | 2.144% |
+| Penalty plus a hard limit | 0 / 60 | 2.394% |
+
+The cost of enforcing the limit was about **2.5 extra packets lost per 1,000**. Each environment has three paired neural initialisations. The offline lab above shows Study 07. [Read the new protocol](iteration08/protocol.md) · [Inspect the replays](iteration08/journeys.csv)
+
 ## For a technical review
 
 - **Communications** — complex fields, interference, shared airtime, handovers, finite queues and delay. Follow a packet in [Study 03](iteration03/README.md) and inspect the [independent queue checks](iteration06/README.md).
 - **Neural networks** — coordinate inputs, sine features, exact spatial derivatives, optimization, matched controls and sensitivity to initialization. See [Study 06](iteration06/README.md) for the wrong-wavelength and elevated-source failures, including the separate 3D experiment. The main PINN is a compact single-hidden-layer model.
 - **Experiment design** — [frozen protocol](iteration07/protocol.md), [raw confirmation rows](iteration07/results/confirmation.csv), [summary](iteration07/results/summary.json) and [C++ inference](iteration07/edge/radio.hpp). Read [Study 07](iteration07/README.md) for the switches, uncertainty and runtime boundaries.
 
-[Seven-study research record](iteration07/PROGRESS.md) · [Original simulator and setup guide](https://github.com/vj0212/DISTMOB/blob/1a7dde52508d7815e437cd1a16d4ad3440553144/README.md)
+[Study 08](iteration08/README.md) · [Studies 01 through 07](iteration07/PROGRESS.md) · [Original simulator and setup guide](https://github.com/vj0212/DISTMOB/blob/1a7dde52508d7815e437cd1a16d4ad3440553144/README.md)

@@ -1,0 +1,38 @@
+name: Radio simulation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  radio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r iteration03/requirements.txt
+      - name: Verify radio-map experiment, offline replay and budget
+        run: |
+          python -m unittest discover -s iteration07 -v
+          python -m unittest discover -s iteration08 -v
+      - name: Regenerate all paired journeys
+        run: |
+          python iteration08/budget.py
+          python -m unittest discover -s iteration08 -v
+          git diff --exit-code -- iteration08/summary.json
+      - name: Exercise the offline lab in desktop and mobile viewports
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python iteration07/check_demo.py
